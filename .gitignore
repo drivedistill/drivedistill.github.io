@@ -1,0 +1,14 @@
+__pycache__/
+.DS_Store
+.preview/
+*.pyc
+
+# Local recording sources and editing helpers are not part of the published site.
+/parking-exit.mp4
+/signalized-left-turn.mp4
+/assets/videos/night-driving.mp4
+/EDITING.md
+/VIDEO_REQUESTS.md
+/tools/
+/assets/ASSET_SOURCES.md
+/assets/DriveDistill.pdf

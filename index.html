@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://drivedistill.github.io/">
+  <meta property="og:url" content="https://drivedistill.github.io/">
+  <meta name="theme-color" content="#080f1d">
+  <meta name="description" content="DriveDistill transfers driving and language capabilities from large vision-language-action models into compact students, decoupling real-time driving from optional post-hoc explanations.">
+  <meta property="og:title" content="DriveDistill — Real-time driving. Post-hoc reasoning.">
+  <meta property="og:description" content="A unified distillation framework for real-time autonomous driving with vision-language-action models.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://drivedistill.github.io/assets/images/social-preview.png">
+  <title>DriveDistill | Real-Time Autonomous Driving</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="DriveDistill home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 28 13 4h6l5 24M16 7v4m0 5v4m0 5v3"/></svg>Drive<span>Distill</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home" aria-labelledby="project-title">
+    <div class="hero-media" aria-hidden="true">
+      <video id="background-video" autoplay muted loop playsinline preload="metadata" poster="assets/images/night-driving.webp" tabindex="-1">
+        <source src="night-driving.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-shade"></div>
+    <div class="hero-content container">
+      <p class="eyebrow hero-eyebrow">Autonomous Driving</p>
+      <h1 id="project-title">Drive<span>Distill</span></h1>
+      <h2>A Unified Distillation Framework for Real-Time Autonomous Driving with Vision-Language-Action Models</h2>
+      <p class="hero-line">Real-time driving. <span>Drive First, Think Next.</span></p>
+      <div class="project-people">
+        <p id="authors" class="authors">Xiangyu Huang · Zhenlin Hua · Qiaoan Shen · Han Zhou · Shounak Sural · Ragunathan Rajkumar</p>
+        <p id="affiliations" class="affiliations">Carnegie Mellon University</p>
+        <p id="metadata-notice" class="metadata-notice" hidden>Author and affiliation placeholders</p>
+      </div>
+      <div class="resource-links">
+        <a id="code-link" class="button button-glass" href="https://github.com/jehrenstonemann/DriveDistill" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20"/></svg>Code <span class="button-meta">Public repository</span></a>
+      </div>
+      <div class="hero-metrics">
+        <div><strong>87.08<span></span></strong><p>DriveDistill-Simlingo driving score</p></div>
+        <div><strong>60.4<span>×</span></strong><p>Faster than full SimLingo teacher</p></div>
+        <div><strong>12.3<span>×</span></strong><p>Faster than full OmniDrive teacher</p></div>
+      </div>
+      <p class="hero-footnote">Inference measured on NVIDIA A40. Speedups are relative to each full vision-language teacher.</p>
+    </div>
+    <div class="hero-bottom container"><a href="#overview" class="explore">Explore the research <span aria-hidden="true">⌄</span></a><div class="background-controls"><span id="background-label">Night-driving sequence</span><button id="motion-toggle" type="button" aria-pressed="false">Pause background</button></div></div>
+  </section>
+
+  <main id="main">
+    <section class="section overview container" id="overview" aria-labelledby="abstract-title">
+      <div class="section-heading"><p class="eyebrow">The idea</p><h2 id="abstract-title">Large-model knowledge.<br><span class="muted">A lighter driving policy.</span></h2></div>
+      <div class="abstract-layout">
+        <div class="abstract-copy">
+          <h3>Abstract</h3>
+          <p>Vision-Language-Action (VLA) models enable autonomous driving with interpretable language reasoning, yet their computational demands hinder real-time deployment. We introduce <strong>DriveDistill</strong>, a unified distillation framework that preserves driving and reasoning capabilities in lightweight student models while decoupling time-critical action prediction from optional post-hoc language generation.</p>
+          <p>Validated across two structurally distinct VLAs, SimLingo and OmniDrive, DriveDistill achieves <strong>4.5× and 8.1× faster vision-language inference</strong>, respectively, while accelerating vision-only driving by up to <strong>60.4× and 12.3×</strong> relative to full teacher inference. On Bench2Drive benchmark, the distilled vision-only SimLingo retains a driving score of 87.08 versus 87.75 for the teacher, achieving real-time inference at 17.48 ms/frame while allowing post-hoc language explanation. Similarly, on nuScenes, the distilled OmniDrive maintains competitive planning performance while improving language commentary quality.</p>
+          <p>These results establish DriveDistill as a generalizable framework for efficient autonomous driving across diverse VLA architectures while retaining comparable driving and language capabilities.</p>
+        </div>
+        <aside class="idea-panel" aria-label="Core design principle">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M15 61 29 11h14l14 50M36 18v9m0 9v9m0 9v7"/><circle cx="56" cy="16" r="10"/><path d="m53 12 6 4-6 4"/></svg>
+          <p class="eyebrow">One key separation</p><h3>Driving stays fast.<br>Explanations stay available.</h3>
+          <p>A lightweight planner predicts the entire trajectory in one forward pass. A separate language branch can explain logged observations afterward.</p>
+          <div class="idea-path"><span>Observation</span><span class="path-line"></span><strong>Driving action</strong></div>
+          <div class="idea-path secondary"><span>Logged observation</span><span class="path-line"></span><strong>Optional explanation</strong></div>
+        </aside>
+      </div>
+      <div class="contributions" aria-labelledby="contributions-title">
+        <h3 id="contributions-title">Key contributions</h3>
+        <div class="contribution-grid">
+          <article><span class="contribution-icon" aria-hidden="true">◇</span><h4>Unified knowledge transfer</h4><p>Distill visual representations, driving features, trajectories, and language distributions with architecture-specific alignment.</p></article>
+          <article><span class="contribution-icon" aria-hidden="true">↻</span><h4>Multimodal on-policy refinement</h4><p>Use teacher guidance on student-visited driving states and student-generated language prefixes to address rollout mismatch.</p></article>
+          <article><span class="contribution-icon" aria-hidden="true">≋</span><h4>Decoupled explanations</h4><p>Train a separate post-hoc language branch with the driving policy frozen, keeping commentary off the time-critical control path.</p></article>
+          <article><span class="contribution-icon" aria-hidden="true">⌁</span><h4>Two distinct VLA architectures</h4><p>Demonstrate substantial inference acceleration for both query-based SimLingo and 3D-carrier-based OmniDrive.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section method-section" id="method" aria-labelledby="method-title">
+      <div class="container">
+        <div class="section-heading split-heading"><div><p class="eyebrow">Essential architecture</p><h2 id="method-title">Transfer. Refine. Decouple.</h2></div><p>One framework, adapted to the teacher’s representations and the available supervision.</p></div>
+        <figure class="architecture-figure">
+          <a href="assets/images/framework.png" target="_blank" rel="noopener" aria-label="Open full-size DriveDistill architecture"><img src="assets/images/framework.png" width="1672" height="812" alt="DriveDistill overview: offline visual, feature, waypoint, and language losses align the teacher and student. On-policy driving and language rollouts receive teacher correction." loading="lazy"></a>
+          <figcaption>Offline multi-level distillation transfers representations and outputs. On-policy supervision corrects driving-state and language-prefix mismatch where rollout supervision is available.</figcaption>
+        </figure>
+        <div class="method-steps">
+          <article><h3>Offline multi-level distillation</h3><p>Align visual tokens, query or carrier features, predicted waypoints, and language-token distributions. Retain ground-truth driving and language supervision.</p></article>
+          <article><h3>On-policy correction</h3><p>The teacher relabels student-visited driving states and rescores student-generated language prefixes. Driving correction applies to closed-loop SimLingo; language refinement applies to both models.</p></article>
+          <article><h3>Independent inference paths</h3><p>Predict waypoints without autoregressive decoding. Generate commentary from logged observations using a separate decoder, without changing the driving predictions.</p></article>
+        </div>
+        <div class="instantiation-grid">
+          <details class="model-detail"><summary><span><span class="model-label">Closed-loop · Bench2Drive</span><strong>DriveDistill-SimLingo</strong></span><span class="detail-plus" aria-hidden="true">+</span></summary><div class="detail-content"><p>An EVA-02-Base vision encoder and a compact 12-layer driving transformer replace the large VLA backbone. Driving queries feed speed and route waypoint heads. A separate Perceiver and commentary decoder provide post-hoc language.</p><img src="assets/images/simlingo-architecture.png" width="1744" height="640" loading="lazy" alt="SimLingo instantiation showing the EVA-02 vision encoder, compact driving transformer, waypoint heads, and separate commentary branch."><p class="detail-note">Vision-only student: 137.63M parameters. Teacher: 957.20M.</p></div></details>
+          <details class="model-detail"><summary><span><span class="model-label">Open-loop · nuScenes</span><strong>DriveDistill-OmniDrive</strong></span><span class="detail-plus" aria-hidden="true">+</span></summary><div class="detail-content"><p>An EVA-02-Base encoder, object/map decoders, and ego-state encoder build a structured driving context. A four-layer planner predicts six waypoints over three seconds. A separate scene-query resampler conditions the language decoder.</p><img src="assets/images/omnidrive-architecture.png" width="1856" height="884" loading="lazy" alt="OmniDrive instantiation showing the vision encoder, object and map carriers, ego-state encoding, lightweight planner, and separate explanation decoder."><p class="detail-note">Vision-only student: 111.74M parameters. Teacher: 7,203.88M. No on-policy action correction on open-loop nuScenes.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section results-section" id="results" aria-labelledby="results-title">
+      <div class="container">
+      <div class="section-heading split-heading"><div><p class="eyebrow results-label" id="combined-results-title">Quantitative &amp; Qualitative Results</p><h2 id="results-title">Smaller models.<br><span class="muted">Competitive driving.</span></h2></div><p>All reported inference latency uses an NVIDIA A40 GPU.</p></div>
+      <div class="result-summary">
+        <article><p class="eyebrow">SimLingo · Bench2Drive</p><div class="summary-number">87.08 <span>/ 87.75</span></div><p>Student / teacher driving score</p><div class="score-meter" aria-hidden="true"><span style="width:99.24%"></span></div><p class="summary-small">17.48 ms vision-only student inference</p></article>
+        <article><p class="eyebrow">OmniDrive · nuScenes</p><div class="summary-number">0.34 <span>/ 0.33 m</span></div><p>Student / teacher average planning L2</p><div class="metric-pills"><span>8.1× vision + language</span><span>12.3× vision-only</span></div><p class="summary-small">Improved ROUGE-L, Token F1, and BLEU-4</p></article>
+      </div>
+      <div class="results-accordions">
+      <details class="result-disclosure" id="bench2drive-results">
+      <summary><span class="result-disclosure-heading"><strong>Closed-loop driving on Bench2Drive</strong><span>SimLingo · Driving, commentary, and inference speed</span></span><span class="disclosure-action"><span class="disclosure-closed">View results</span><span class="disclosure-open">Hide results</span><span class="detail-plus" aria-hidden="true">+</span></span></summary>
+      <div class="result-disclosure-body">
+      <p class="table-intro">A compact driving planner preserves a driving score close to its teacher. Enabling the separate language branch leaves the student’s driving predictions unchanged.</p>
+      <div class="table-scroll" role="region" aria-label="Bench2Drive results, scroll horizontally on small screens" tabindex="0">
+        <table><caption class="sr-only">SimLingo and DriveDistill-SimLingo on Bench2Drive, from the supplied paper.</caption><thead><tr><th scope="col">Method</th><th scope="col">Inference mode</th><th scope="col">Driving score ↑</th><th scope="col">Success % ↑</th><th scope="col">Commentary ↑</th><th scope="col">Time (ms) ↓</th><th scope="col">Speedup ↑</th></tr></thead><tbody>
+          <tr><th scope="row">SimLingo <span class="row-meta">Teacher</span></th><td>Vision + language</td><td>87.75</td><td>70.91</td><td>85.35</td><td>1,055.23</td><td>1.0×</td></tr>
+          <tr class="student"><th scope="row">DriveDistill <span class="row-meta">Student</span></th><td>Vision + language</td><td>87.08</td><td>65.91</td><td>81.42</td><td>233.05</td><td>4.5×</td></tr>
+          <tr class="student best-latency"><th scope="row">DriveDistill <span class="row-meta">Student</span></th><td>Vision only</td><td>87.08</td><td>65.91</td><td>—</td><td><strong>17.48</strong></td><td><strong>60.4×</strong></td></tr>
+        </tbody></table>
+      </div>
+      <p class="table-note">Driving score and success rate are separate metrics. Commentary is scored against reference text with an LLM judge. Speedup uses the full vision-language teacher as the baseline.</p>
+
+      </div>
+      </details>
+      <details class="result-disclosure" id="nuscenes-results">
+      <summary><span class="result-disclosure-heading"><strong>Open-loop planning on nuScenes</strong><span>OmniDrive · Planning, commentary, and inference speed</span></span><span class="disclosure-action"><span class="disclosure-closed">View results</span><span class="disclosure-open">Hide results</span><span class="detail-plus" aria-hidden="true">+</span></span></summary>
+      <div class="result-disclosure-body">
+      <p class="table-intro">The student closely matches the teacher’s average displacement error and improves commentary metrics. Both student inference modes use the same planner.</p>
+      <div class="table-scroll" role="region" aria-label="nuScenes planning results, scroll horizontally on small screens" tabindex="0">
+        <table class="planning-table"><caption class="sr-only">OmniDrive and DriveDistill-OmniDrive planning results on nuScenes.</caption><thead><tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="4">L2 displacement error (m) ↓</th><th scope="colgroup" colspan="4">Collision rate (%) ↓</th></tr><tr><th scope="col">1 s</th><th scope="col">2 s</th><th scope="col">3 s</th><th scope="col">Avg.</th><th scope="col">1 s</th><th scope="col">2 s</th><th scope="col">3 s</th><th scope="col">Avg.</th></tr></thead><tbody>
+          <tr><th scope="row">OmniDrive <span class="row-meta">Teacher</span></th><td>0.14</td><td>0.29</td><td>0.55</td><td>0.33</td><td>0.00</td><td>0.13</td><td>0.78</td><td>0.30</td></tr>
+          <tr class="student"><th scope="row">DriveDistill <span class="row-meta">Student · both modes</span></th><td>0.15</td><td>0.31</td><td>0.57</td><td>0.34</td><td>0.02</td><td>0.22</td><td><strong>0.68</strong></td><td>0.31</td></tr>
+        </tbody></table>
+      </div>
+      <div class="table-scroll secondary-table" role="region" aria-label="nuScenes commentary and inference results, scroll horizontally on small screens" tabindex="0">
+        <table><caption class="sr-only">OmniDrive commentary quality and inference speed.</caption><thead><tr><th scope="col">Method</th><th scope="col">Inference mode</th><th scope="col">ROUGE-L ↑</th><th scope="col">Token F1 ↑</th><th scope="col">BLEU-4 ↑</th><th scope="col">Time (ms) ↓</th><th scope="col">Speedup ↑</th></tr></thead><tbody>
+          <tr><th scope="row">OmniDrive <span class="row-meta">Teacher</span></th><td>Vision + language</td><td>0.2244</td><td>0.3664</td><td>0.0601</td><td>4,760.55</td><td>1.0×</td></tr>
+          <tr class="student"><th scope="row">DriveDistill <span class="row-meta">Student</span></th><td>Vision + language</td><td><strong>0.2439</strong></td><td><strong>0.3911</strong></td><td><strong>0.0796</strong></td><td>590.88</td><td><strong>8.1×</strong></td></tr>
+          <tr class="student"><th scope="row">DriveDistill <span class="row-meta">Student</span></th><td>Vision only</td><td>—</td><td>—</td><td>—</td><td><strong>385.85</strong></td><td><strong>12.3×</strong></td></tr>
+        </tbody></table>
+      </div>
+      <p class="table-note">nuScenes evaluates predicted trajectories against recorded observations; the model does not execute the proposed actions. Its open-loop metrics are distinct from Bench2Drive closed-loop driving metrics.</p>
+      </div>
+      </details>
+      </div>
+      </div>
+    </section>
+
+    <section class="section video-section" id="videos" aria-labelledby="combined-results-title">
+      <div class="container">
+        <div id="video-grid" class="qualitative-videos"></div>
+        <noscript><p>Open the videos directly: <a href="assets/videos/responsive-driving.mp4">Faster, more responsive driving</a> and <a href="post-hoc-commentary.mp4">Post-hoc commentary</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section resources-section container" id="resources" aria-labelledby="resources-title">
+      <div><p class="eyebrow">Resources</p><h2 id="resources-title">Explore DriveDistill.</h2><p>Source code and implementation details are available in the public repository.</p></div>
+      <div class="citation-panel"><div class="citation-heading"><h3>Citation</h3><button type="button" id="copy-citation" hidden>Copy BibTeX</button></div><p id="citation-placeholder">Citation details will be added with the public paper release.</p><pre id="citation-code" hidden><code></code></pre><p id="copy-status" role="status" aria-live="polite"></p></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container"><a class="brand" href="#home">Drive<span>Distill</span></a><p>Real-time driving with vision-language-action models.</p></div></footer>
+</body>
+</html>
