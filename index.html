@@ -49,9 +49,9 @@
         <a id="code-link" class="button button-glass" href="https://github.com/jehrenstonemann/DriveDistill" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20"/></svg>Code <span class="button-meta">Public repository</span></a>
       </div>
       <div class="hero-metrics">
-        <div><strong>87.08<span></span></strong><p>DriveDistill-Simlingo driving score</p></div>
-        <div><strong>60.4<span>×</span></strong><p>Faster than full SimLingo teacher</p></div>
-        <div><strong>12.3<span>×</span></strong><p>Faster than full OmniDrive teacher</p></div>
+        <div><div class="metric-values"><div class="metric-reading"><strong>87.08</strong><span class="metric-mode">(Vision)</span></div></div><p>DriveDistill-SimLingo driving score</p></div>
+        <div><div class="metric-values"><div class="metric-reading"><strong>4.5<span>×</span></strong><span class="metric-mode">(Vision+Language)</span></div><div class="metric-reading"><strong>60.4<span>×</span></strong><span class="metric-mode">(Vision)</span></div></div><p>Faster than full SimLingo teacher</p></div>
+        <div><div class="metric-values"><div class="metric-reading"><strong>8.1<span>×</span></strong><span class="metric-mode">(Vision+Language)</span></div><div class="metric-reading"><strong>12.3<span>×</span></strong><span class="metric-mode">(Vision)</span></div></div><p>Faster than full OmniDrive teacher</p></div>
       </div>
       <p class="hero-footnote">Inference measured on NVIDIA A40. Speedups are relative to each full vision-language teacher.</p>
     </div>
@@ -89,7 +89,7 @@
 
     <section class="section method-section" id="method" aria-labelledby="method-title">
       <div class="container">
-        <div class="section-heading split-heading"><div><p class="eyebrow">Essential architecture</p><h2 id="method-title">Transfer. Refine. Decouple.</h2></div><p>One framework, adapted to the teacher’s representations and the available supervision.</p></div>
+        <div class="section-heading split-heading"><h2 class="eyebrow architecture-title" id="method-title">ARCHITECTURE</h2><p>One framework, adapted to the teacher’s representations and the available supervision.</p></div>
         <figure class="architecture-figure">
           <a href="assets/images/framework.png" target="_blank" rel="noopener" aria-label="Open full-size DriveDistill architecture"><img src="assets/images/framework.png" width="1672" height="812" alt="DriveDistill overview: offline visual, feature, waypoint, and language losses align the teacher and student. On-policy driving and language rollouts receive teacher correction." loading="lazy"></a>
           <figcaption>Offline multi-level distillation transfers representations and outputs. On-policy supervision corrects driving-state and language-prefix mismatch where rollout supervision is available.</figcaption>

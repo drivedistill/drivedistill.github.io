@@ -8,6 +8,14 @@
 
 .authors > a{text-decoration:underline;text-underline-offset:4px}
 
+.hero-metrics>div{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.metric-values{display:grid;justify-items:center;gap:20px}
+.metric-reading{display:flex;flex-direction:column;align-items:center;gap:6px}
+.metric-mode{font-size:.75rem;line-height:1.4;color:#bfcedd;white-space:nowrap}
+.architecture-title{font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:.12em;margin-bottom:0}
+@media(max-width:760px){.metric-mode{font-size:.62rem}}
+@media(max-width:400px){.metric-mode{font-size:.55rem}}
+
 /* Cover metrics intro: staggered lift, scale, and glow without shifting layout. */
 html.metrics-intro-scrolling{scroll-behavior:auto!important}
 .hero-metrics strong{display:inline-block;transform-origin:center}

@@ -24,7 +24,7 @@ owns the matching `drivedistill.github.io` repository.
 - `index.html`: content and static fallback labels.
 - `styles.css`: appearance and responsive layouts.
 - `app.js`: metadata rendering, video controls and citation copying.
-- `assets/`: images and the combined driving-comparison video.
+- `assets/`: images and the parking-exit driving-comparison video.
 - `night-driving.mp4` and `post-hoc-commentary.mp4`: published video clips.
 
 Preview locally from this directory:
